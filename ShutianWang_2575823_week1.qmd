@@ -1,0 +1,32 @@
+---
+title: "ShutianWang_2575823_week1"
+format: html
+editor: visual
+---
+
+It is a figure about dead counts in bird collision.
+
+```{r}
+# 因C盘用户名称含有中文无法被quarto读取，需要在其它盘中建立
+tempdir<-"E:/Temp"
+
+mydata1 <- read.csv('data/bird_and_dead_rate.csv',header = TRUE)
+mydata1
+
+library(ggplot2)
+mydata1$family <- factor(mydata1$family,
+                         levels = c("Turdidae", "Columbidae", "Phylloscopidae", "Muscicapidae", "Pycnonotidae", "Emberizidae", "Estrildidae", "Corvidae", "zosteropidae", "Alcedinidae", "Laniidae"))
+ggplot(data = mydata1, aes(x = counts, y = family)) +
+  labs(title = "Dead Counts in Bird Collision", x = "counts", y = "family") +
+  theme(plot.title = element_text(size = 20, face = "bold", hjust = 0.5),
+        axis.title.x = element_text(size = 14),
+        axis.title.y = element_text(size = 14),
+        axis.text.x = element_text(size = 12, hjust = 1),
+        axis.text.y = element_text(size = 12, face = "italic")) +
+  geom_col(fill = "steelblue",
+           alpha = 0.8,
+           width = 0.7) +
+  geom_text(aes(label = counts),
+            hjust = -0.2,
+            size = 4,)
+```
